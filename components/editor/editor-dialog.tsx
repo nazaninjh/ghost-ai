@@ -32,7 +32,7 @@ export function EditorDialog({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="gap-6 rounded-3xl border border-surface-border bg-surface p-6 text-copy-primary sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle className="text-copy-primary">{title}</DialogTitle>
           <DialogDescription className="text-copy-muted">
             {description}
           </DialogDescription>
