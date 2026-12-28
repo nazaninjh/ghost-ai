@@ -4,11 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Authentication
+- Project dialogs
 
 ## Current Goal
 
-- Configure Google OAuth credentials and verify an end-to-end NextAuth session lifecycle.
+- Implement the `/editor` home screen and mock-only project dialogs and sidebar actions from feature spec `04-project-dialogs.md`.
 
 ## Completed
 
@@ -24,11 +24,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## In Progress
 
+- Implementing the project-dialog feature with local mock data only; no API calls or persistence.
 - Live Google OAuth sign-in and logout remain unverified until valid provider credentials and `NEXTAUTH_SECRET` are configured.
 
 ## Next Up
 
-- Configure Google OAuth in `.env.local` and verify sign-in, callback, protected editor access, and logout end to end.
+- Verify project dialog actions, slug preview, TypeScript, and lint; then configure Google OAuth in `.env.local` and verify its session lifecycle.
 
 ## Open Questions
 
