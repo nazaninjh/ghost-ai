@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { ProfileMenu } from "@/components/auth/profile-menu"
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 
 interface EditorNavbarProps {
@@ -34,7 +35,9 @@ export function EditorNavbar({
           </Button>
         </div>
         <div aria-hidden="true" className="min-w-0" />
-        <div aria-hidden="true" />
+        <div className="flex justify-end">
+          <ProfileMenu />
+        </div>
       </nav>
     </header>
   )

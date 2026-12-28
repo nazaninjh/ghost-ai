@@ -6,7 +6,7 @@
 | ---------------- | ----------------------- | -------------------------------------------------------------- |
 | Framework        | Next.js 16 + TypeScript | Full-stack app with server/client boundaries                   |
 | UI               | Tailwind + shadcn/ui    | Component composition and styling                              |
-| Auth             | Clerk                   | User identity and route protection                             |
+| Auth             | NextAuth v4 + Google OAuth    | User identity and route protection                             |
 | Database         | Prisma + PostgreSQL     | Relational metadata: projects, collaborators, specs, task runs |
 | Canvas           | Liveblocks + React Flow | Real-time collaborative canvas, presence, and cursors          |
 | Background tasks | Trigger.dev             | Durable AI generation workflows                                |
@@ -31,7 +31,12 @@
 
 ## Auth and Collaboration Model
 
-- Every project has a single owner (Clerk user ID).
+- NextAuth uses Google OAuth with encrypted JWT sessions and no database adapter for the initial authentication feature.
+- First-time Google sign-in creates an account through Google; the app does not collect or store passwords.
+- The Google provider identity is exposed as the session user ID; profile management remains with Google until an application profile store is specified.
+- `NEXT_PUBLIC_SIGN_IN_URL` and `NEXT_PUBLIC_SIGN_UP_URL` identify the public auth routes; Google credentials and `NEXTAUTH_SECRET` are required to enable sign-in.
+- The root `proxy.ts` performs optimistic route checks; protected server layouts and data handlers must still verify sessions and authorization.
+- Every project has a single owner.
 - Projects can include additional collaborators.
 - Only authenticated users can access protected routes.
 - Only the owner or a collaborator can mutate project resources.
