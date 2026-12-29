@@ -2,12 +2,12 @@
 
 ## Stack
 
-| Layer            | Technology              | Role                                                           |
+| Layer            | Technology                  | Role                                                           |
 | ---------------- | ----------------------- | -------------------------------------------------------------- |
 | Framework        | Next.js 16 + TypeScript | Full-stack app with server/client boundaries                   |
 | UI               | Tailwind + shadcn/ui    | Component composition and styling                              |
 | Auth             | NextAuth v4 + Google OAuth    | User identity and route protection                             |
-| Database         | Prisma + PostgreSQL     | Relational metadata: projects, collaborators, specs, task runs |
+| Database         | Prisma ORM 7 + PostgreSQL | Relational metadata: projects, collaborators, specs, task runs |
 | Canvas           | Liveblocks + React Flow | Real-time collaborative canvas, presence, and cursors          |
 | Background tasks | Trigger.dev             | Durable AI generation workflows                                |
 | Artifact storage | Vercel Blob             | Canvas snapshots and generated Markdown specs                  |
@@ -18,7 +18,10 @@
 - `trigger` — Long-running background jobs: AI design generation and spec generation.
 - `lib` — Shared infrastructure: Prisma client, access control helpers, and utilities.
 - `components` — UI composition: canvas surfaces, sidebars, dialogs, and interactive elements.
-- `prisma` — Database schema and generated client output.
+- `prisma/` — Prisma 7 schema files and database migrations.
+- `prisma.config.ts` — Prisma 7 CLI schema and database connection configuration.
+- `lib/prisma.ts` — cached, server-only Prisma Client singleton.
+- `app/generated/prisma` — retained Prisma 8 starter artifacts; not used by the active application data layer.
 - `data` — Legacy local directory. Not used for new artifacts.
 
 ## Storage Model
@@ -36,6 +39,7 @@
 - The Google provider identity is exposed as the session user ID; profile management remains with Google until an application profile store is specified.
 - `NEXT_PUBLIC_SIGN_IN_URL` and `NEXT_PUBLIC_SIGN_UP_URL` identify the public auth routes; Google credentials and `NEXTAUTH_SECRET` are required to enable sign-in.
 - The root `proxy.ts` performs optimistic route checks; protected server layouts and data handlers must still verify sessions and authorization.
+- `Project.ownerId` stores the authenticated NextAuth session user ID; the initial auth setup has no Prisma `User` model or database adapter.
 - Every project has a single owner.
 - Projects can include additional collaborators.
 - Only authenticated users can access protected routes.
